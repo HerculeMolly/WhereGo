@@ -187,6 +187,7 @@ select{width:100%;font-size:16px;padding:8px;background:var(--bg);color:var(--fg
 #dr{margin-top:4px!important;padding:3px!important}#dr button{white-space:nowrap;padding-top:7px!important;padding-bottom:7px!important;min-height:0!important}
 .vr{margin-top:-2px}.vr button{padding-top:9px!important;padding-bottom:9px!important;min-height:0!important}#mb{margin-top:4px!important;padding-top:9px;padding-bottom:9px;min-height:0}
 #sm .hd{display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap}#sm .hd.e{flex-direction:row-reverse}
+#sm .dt{margin:8px 0 0!important}#sm .dt button{white-space:nowrap}#lg2{margin-bottom:12px}
 </style></head><body>
 <header>
  <div><h1>My<span>Radar</span></h1><div class="ts"><span id="ts">—</span><button id="rf" title="Refresh">⟳</button></div></div>
@@ -205,7 +206,7 @@ select{width:100%;font-size:16px;padding:8px;background:var(--bg);color:var(--fg
 <div class="vr" id="vr"></div>
 <footer>
  <a class="cof" href="https://buymeacoffee.com/herculemolly" target="_blank">☕ Buy me a coffee</a>
- <span class="ver">u38</span>
+ <span class="ver">u40</span>
  <div class="br"><span><a href="https://herculemolly.co.uk" target="_blank">Hercule Molly</a><br>Quality woodcraft</span><a class="lg" href="https://herculemolly.co.uk" target="_blank"><img src="logo_wood.png" alt="" onerror="this.style.visibility='hidden'"></a></div>
 </footer>
 <div id="ov"></div>
@@ -217,11 +218,11 @@ select{width:100%;font-size:16px;padding:8px;background:var(--bg);color:var(--fg
 <div class="ex" id="xS"><h3>⚙️ Settings</h3>
  <div class="row" id="uC"><button data-v="C">°C</button><button data-v="F">°F</button></div>
  <div class="row" id="uS"><button data-v="mph">mph</button><button data-v="kph">km/h</button></div>
-  <div class="hint">Corners show temperature, rain chance, gust and any forecast alert. Tap a corner for its graphs.</div>
+  <div class="hint">Corners show temperature, rain chance, gust, wind and any forecast warning. Tap a corner for its graphs.</div>
  <h3 style="margin-top:14px">⭐ Sites</h3>
- <div class="hint">Save places such as National Trust sites. The ⭐ button under the radar then shows only their names and hides all other names. Add by name or postcode.</div>
+ <div class="hint">Save places such as National Trust sites. The ⭐ button at the top then shows only their names and hides all other names. Add by name or postcode.</div>
  <input id="sq" placeholder="Add a site: name or postcode" autocomplete="off"><div class="hint" id="sh"></div><div class="res" id="sr"></div><ul id="sl"></ul>
- <h3 style="margin-top:14px">Forecast alerts</h3><div class="hint">Blank = off. Thunder is always on.</div><label class="al">Gust at least (mph)<input type="number" step="0.5" data-al="g"></label><label class="al">Rain at least (mm/h)<input type="number" step="0.5" data-al="r"></label><label class="al">Fog: visibility under (km)<input type="number" step="0.5" data-al="v"></label><label class="al">Ice: temperature up to (°C)<input type="number" step="0.5" data-al="c"></label><label class="al">Show visibility graph under (km)<input type="number" step="0.5" data-al="vg"></label><h3 style="margin-top:14px">Brightest on radar</h3><div class="row"><button data-fg="t">Towns</button><button data-fg="c">Custom +</button></div>
+ <h3 style="margin-top:14px">Forecast warnings</h3><div class="hint">Blank = off. Thunder is always on.</div><label class="al">Gust at least (mph)<input type="number" step="0.5" data-al="g"></label><label class="al">Rain at least (mm/h)<input type="number" step="0.5" data-al="r"></label><label class="al">Fog: visibility under (km)<input type="number" step="0.5" data-al="v"></label><label class="al">Ice: temperature up to (°C)<input type="number" step="0.5" data-al="c"></label><label class="al">Show visibility graph under (km)<input type="number" step="0.5" data-al="vg"></label><h3 style="margin-top:14px">Brightest on radar</h3><div class="row"><button data-fg="t">Towns</button><button data-fg="c">Custom +</button></div>
  <h3 style="margin-top:14px">Site lists</h3><ul id="lsl"></ul>
  <button id="imp" style="width:100%">Add list from file</button><input type="file" id="f" accept=".csv,.txt,text/csv" hidden>
  <div id="cv" hidden><input id="ln" placeholder="List name" maxlength="30"><div id="cols"></div><div class="hint" id="pv"></div><input id="lv" type="number" min="1" value="1" aria-label="List version"><div class="row"><button id="sv1">Save on this device</button><button id="dl">Download file</button></div></div>
@@ -230,23 +231,24 @@ select{width:100%;font-size:16px;padding:8px;background:var(--bg);color:var(--fg
  <textarea id="tx" rows="3" placeholder="Copy, or paste a MyRadar snapshot here"></textarea>
  <div class="row"><button id="tc">Copy</button><button id="tp">Paste</button></div><div class="hint" id="th"></div></div>
 <div class="ex" id="xG"><h3>Guide</h3><div class="gdb">
-<div class="guide-card"><h4>Simple or full</h4><p><b>Simple:</b> weather in words, and a short forecast and warnings for each direction, for Today (to midnight) or Tomorrow. Tap a direction for graphs.</p><p>The bottom button switches mode. The app reopens in the mode you last used.</p></div>
+<div class="guide-card"><h4>Simple or full</h4><p>The bottom button switches mode. The app opens in Simple mode first, then in the mode you last used.</p></div>
+<div class="guide-card"><h4>Simple mode</h4><p><b>Centre:</b> choose <b>Now - 0000</b> or <b>Tomorrow</b>, below the weather. Now - 0000 shows the weather now, plus rain for the rest of the day.</p><p><b>Corners:</b> warnings up to the chosen distance. The short forecast is for the point at that distance, and notes big differences from the centre.</p><p>Tap a corner for graphs. Change the distance in Full mode.</p></div>
 <div class="guide-card"><h4>📡 Radar</h4><p>You are the centre. North is up. Distance is shown above N.</p><p>Change it with 10 / 25 / 50 / 100 miles. With km/h: 16 / 40 / 80 / 160 km.</p><p>Tap the place name for saved places. 📍 adds a location. ⟳ refreshes.</p></div>
-<div class="guide-card"><h4>Weather</h4><p>Centre = where you are. Corners = that direction, at the chosen distance. Figures are the highest for the period: Now - 0000, or Tomorrow.</p><div class="guide-glist">
+<div class="guide-card"><h4>Weather</h4><p>Centre = where you are. Corners = that direction, at the chosen distance.</p><p>Choose <b>Now - 0000</b> or <b>Tomorrow</b>. Each figure is the <b>highest</b> forecast for that period, not the current reading. They may come from different hours.</p><div class="guide-glist">
 <div class="guide-grow"><span class="gn">Temp</span><span class="guide-gpill red">red, top row</span></div>
 <div class="guide-grow"><span class="gn">Rain</span><span class="guide-gpill blue">% chance</span></div>
 <div class="guide-grow"><span class="gn">Wind</span><span class="guide-gpill grey">solid = speed</span><span class="guide-gpill grey">hollow = gust</span><span class="guide-muted">arrow = way it blows</span></div></div>
 <p>A soft tint = noticeably worse than the centre and heading towards alert level.</p><p class="guide-muted">Weather refreshes about every 15 minutes while open. Old weather dims.</p></div>
-<div class="guide-card"><h4>⚠ Forecast alerts</h4><p>They cover Today (to midnight) or Tomorrow, as selected. A corner shows the type and start time; +1 means one more. The centre line shows the worst.</p><p>Levels are set in Settings, in mph, mm/h, km and °C.</p><p class="guide-muted">These are not official warnings. Check the Met Office for those. Only set points are checked, not everywhere between.</p></div>
-<div class="guide-card"><h4>Graphs</h4><p>Tap a corner. Choose <b>Today</b> or <b>Tomorrow</b>. Swap with ↖ ↗ ↙ ↘. <b>Main screen</b> goes back.</p><p>Warnings are listed at the top. An orange border and dashed line mark the affected graph. Tap a graph for that hour.</p><div class="guide-line"><span class="guide-swatch amber"></span> Daylight</div><div class="guide-glist">
+<div class="guide-card"><h4>⚠ Forecast warnings</h4><p>Gust, rain, fog, ice and thunder, for the period chosen. A corner shows the type and start time; +1 means one more. In Full mode the centre line shows the main one.</p><p><b>No warnings:</b> none forecast at the points checked. <b>Partly checked:</b> some data is missing. <b>Unknown:</b> no up-to-date weather.</p><p>Levels are set in Settings, in mph, mm/h, km and °C.</p><p class="guide-muted">These are not official warnings. Check the Met Office for those. Only set points are checked, not everywhere between.</p></div>
+<div class="guide-card"><h4>Graphs</h4><p>Tap a corner. Choose <b>Today</b> or <b>Tomorrow</b>. Swap with ↖ ↗ ↙ ↘. <b>Main screen</b> goes back.</p><p>Today and Tomorrow each cover 0000–0000. Warnings are listed at the top. An orange border and dashed line mark the affected graph. Tap a graph for that hour.</p><div class="guide-line"><span class="guide-swatch amber"></span> Daylight</div><div class="guide-glist">
 <div class="guide-grow"><span class="gn">Temp</span><span class="guide-gpill red">actual</span><span class="guide-gpill orange">feels</span><span class="guide-muted">blue area = below zero</span></div>
 <div class="guide-grow"><span class="gn">Rain</span><span class="guide-gpill blue">chance %</span><span class="guide-gpill teal">humidity</span><span class="guide-muted">peak and total in mm</span></div>
 <div class="guide-grow"><span class="gn">Wind</span><span class="guide-gpill grey">speed</span><span class="guide-gpill grey">gust</span></div>
 <div class="guide-grow"><span class="gn">Visibility</span><span class="guide-muted">appears only when low</span></div></div></div>
 <div class="guide-card"><h4>Towns &amp; custom +</h4><p>Blue dot = town. Blue + = your place. Dim dots are nearer bands.</p><p>Tap a dot to swap its town. Tap an empty area or a + to add or edit a custom place.</p><p>Choose which is bright in Settings.</p></div>
 <div class="guide-card"><h4>⭐ Sites &amp; lists</h4><p>⭐ shows your sites and lists instead of town names. Manage them in Settings.</p><p class="guide-muted">Add a list from a CSV file: name, lat, lon.</p><p class="guide-muted" id="cred"></p></div>
-<div class="guide-card"><h4>📱 Home Screen</h4><p>iPhone: Share, then Add to Home Screen. Android: ⋮, then Add to Home screen.</p><p class="guide-muted">Data stays on this device. Copy and Paste in Settings moves it, but not alert levels or private lists.</p></div>
-<div class="guide-card"><h4>Data</h4><p class="guide-muted">Weather: Open-Meteo forecast data; choose the source in Settings. Backup: MET Norway (no gusts, rain chance, visibility or past hours). Wind ≈ 0.85 × 10 m forecast. Towns: GeoNames (CC BY 4.0) or OpenStreetMap.</p></div></div></div>
+<div class="guide-card"><h4>📱 Home Screen</h4><p>iPhone: Share, then Add to Home Screen. Android: ⋮, then Add to Home screen.</p><p class="guide-muted">Data stays on this device. Copy and Paste in Settings moves it, but not warning levels or private lists.</p></div>
+<div class="guide-card"><h4>Data</h4><p class="guide-muted">Weather: Open-Meteo forecast data; choose the source in Settings. Backup: MET Norway (no gusts, rain chance, visibility or past hours; Full mode feels-like shows –). Wind ≈ 0.85 × 10 m forecast. Towns: GeoNames (CC BY 4.0) or OpenStreetMap.</p></div></div></div>
 <div class="ex" id="xT" style="max-height:52dvh"><div class="row" style="align-items:center"><h3 id="tt" style="margin:0"></h3><button class="pri" id="dn" style="flex:none;min-width:80px">Done</button></div>
  <div class="row"><button id="tbT">Town</button><button id="tbC">Custom +</button></div>
  <div id="tsec"><div class="hint" id="tc2"></div><ul id="ta" style="max-height:24dvh;overflow:auto"></ul><button id="rst" style="width:100%;margin-top:6px">Reset to biggest town</button></div>
@@ -265,7 +267,7 @@ const ago=ts=>{if(!ts)return'unknown';const m=Math.round((Date.now()-ts)/60000);
 let S={ver:3,places:[],curId:null,last:null,unit:'C',spd:'mph',view:50,fg:'t',cmp:true,wxl:'m',hrs:true,sites:[],sitesOn:false,lsOn:{},priv:[],here:null},cur=null,mode='list',draft=null,ed=null,step=1,loading=false,job=0,nos=false,bad=0,raw=null;
 const vp=p=>p&&typeof p==='object'&&typeof p.lat==='number'&&typeof p.lon==='number'&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180&&(!p.t||Array.isArray(p.t));
 try{raw=localStorage.getItem('myradar')}catch(e){nos=true}
-try{const j=JSON.parse(raw||'null');if(j&&typeof j==='object'){S.places=(Array.isArray(j.places)?j.places:[]).filter(p=>{const ok=vp(p)&&p.id;if(!ok)bad++;return ok}).slice(0,6);S.curId=j.curId||null;S.last=vp(j.last)?j.last:null;S.day=0;if(['ukmo_seamless','ecmwf_ifs','icon_seamless','gfs_seamless'].includes(j.model))S.model=j.model;S.seen=!!j.seen;S.simple=j.simple!==false;if(j.al&&typeof j.al==='object')S.al=j.al;if(['C','F'].includes(j.unit))S.unit=j.unit;if(['mph','kph'].includes(j.spd))S.spd=j.spd;if(B.includes(j.view))S.view=j.view;if(['t','c'].includes(j.fg))S.fg=j.fg;if(typeof j.cmp==='boolean')S.cmp=j.cmp;if(typeof j.hrs==='boolean')S.hrs=j.hrs;if(['b','m'].includes(j.wxl))S.wxl=j.wxl}}catch(e){bad=1}
+try{const j=JSON.parse(raw||'null');if(j&&typeof j==='object'){S.places=(Array.isArray(j.places)?j.places:[]).filter(p=>{const ok=vp(p)&&p.id;if(!ok)bad++;return ok}).slice(0,6);S.curId=j.curId||null;S.last=vp(j.last)?j.last:null;S.day=0;if(['fr','de','es'].includes(j.lang))S.lang=j.lang;if(['ukmo_seamless','ecmwf_ifs','icon_seamless','gfs_seamless'].includes(j.model))S.model=j.model;S.seen=!!j.seen;S.simple=j.simple!==false;if(j.al&&typeof j.al==='object')S.al=j.al;if(['C','F'].includes(j.unit))S.unit=j.unit;if(['mph','kph'].includes(j.spd))S.spd=j.spd;if(B.includes(j.view))S.view=j.view;if(['t','c'].includes(j.fg))S.fg=j.fg;if(typeof j.cmp==='boolean')S.cmp=j.cmp;if(typeof j.hrs==='boolean')S.hrs=j.hrs;if(['b','m'].includes(j.wxl))S.wxl=j.wxl}}catch(e){bad=1}
 function mig(p){if(!p)return;p.ov=p.ov||{};p.cu=p.cu||{};for(const k of Object.keys(p.cu)){if(/^\d-\d$/.test(k))continue;const u=p.cu[k];delete p.cu[k];if(u&&typeof u.lat==='number'&&typeof u.lon==='number'){const nk=quad(p.lat,p.lon,u.lat,u.lon)+'-'+band(hav(p.lat,p.lon,u.lat,u.lon));if(!p.cu[nk])p.cu[nk]=u}}}
 try{const j2=JSON.parse(raw||'null');if(j2){if(vp(j2.here))S.here=j2.here;if(Array.isArray(j2.sites))S.sites=j2.sites.filter(u=>u&&typeof u.n==='string'&&typeof u.lat==='number'&&typeof u.lon==='number').slice(0,60);S.sitesOn=!!j2.sitesOn;if(j2.lsOn&&typeof j2.lsOn==='object')S.lsOn=j2.lsOn;if(Array.isArray(j2.priv))S.priv=j2.priv.filter(l=>l&&l.id&&Array.isArray(l.places))}}catch(e){}
 if(!S.here&&S.last&&S.last.gps){S.here=S.last;S.here.id='here';S.here.here=1;S.here.nick='Current location';if(!S.curId)S.curId='here';S.last=null}
@@ -432,7 +434,7 @@ function summary(a,b){const now=Date.now(),from=Math.max(a,Math.floor(now/36e5)*
  for(const t of tests){const h=P.filter(([r])=>t[1](w(r)));if(!h.length)continue;const ts=h.map(x=>x[0][0]),lo=Math.min(...ts),hi=Math.max(...ts),c=i=>h.map(x=>x[0][i]),val=t[2](worst(c(1),c(6),c(3),c(9),c(10))),at=Math.min(...h.filter(([r])=>t[2](w(r))===val).map(x=>x[1]));
   marks[t[0]]=lo;out.push('⚠ '+t[0]+' '+val+(gd.all.length<2?' at '+far(S.view):at?' at '+far(B[at-1]):' at your position')+', '+hm(lo)+(hi>lo?'–'+hm(hi):''))}
  const no=[[1,'temperature'],[3,'rain'],[6,'gusts'],[9,'visibility'],[10,'thunder']].filter(([i])=>P.every(([r])=>r[i]==null)).map(x=>x[1]);
- return(out.length?out.join('<br>'):'No forecast alerts.')+(no.length?'<br>No data: '+no.join(', ')+'.':'')+' <small>'+(gd.src==='Open-Meteo'?'Worst of sampled points to '+far(S.view):'This point only')+(S.day?'':', from now')+'</small>'}
+ return(out.length?out.join('<br>'):'No forecast warnings.')+(no.length?'<br>No data: '+no.join(', ')+'.':'')+' <small>'+(gd.src==='Open-Meteo'?'Worst of sampled points to '+far(S.view):'This point only')+(S.day?'':', from now')+'</small>'}
 function alSet(){document.querySelectorAll('[data-al]').forEach(e=>e.value=AL(e.dataset.al)??'');document.querySelectorAll('[data-fg]').forEach(b=>b.classList.toggle('on',b.dataset.fg===(S.fg||'t')))}
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.al;if(!k)return;S.al=S.al||{};const n=e.target.value.trim();S.al[k]=n===''||isNaN(n)?null:+n;persist();drawWx()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fg]');if(b){S.fg=b.dataset.fg;persist();alSet();draw()}});
@@ -486,7 +488,7 @@ function smDraw(){const on=!!S.simple;document.body.classList.toggle('sim',on);m
  const w=cur.wx,ok=!!(w&&w.n&&w.n[0]),age=ok?Math.floor((Date.now()-w.ts)/60000):0,old=age>=15,part=ok&&w.src!=='Open-Meteo',i=B.indexOf(S.view),far=S.spd==='mph'?S.view+' miles':[16,40,80,160][i]+' km';
  sm.innerHTML=[[3,'↖ NW'],[0,'NE ↗'],[2,'↙ SW'],[1,'SE ↘']].map(([q,n])=>{const f=ok&&!old?found(q):[],a=f[0];
   return'<button data-q="'+q+'" class="'+(a?'wn':'')+'"><div class="hd'+(q<2?' e':'')+'"><b>'+n+'</b><small>up to '+far+'</small></div><span>'+(a?'⚠ '+a.n+' '+(a.t<=Date.now()?'now':hh(a.t))+(f.length>1?' +'+(f.length-1):''):!ok||old?'Unknown':part||missing(q)?'Partly checked':'No warnings')+'</span>'+(ok&&!old&&w.h?corner(w.n[1+i*4+q],w.n[0]):'')+'</button>'}).join('')
- +'<div><p class="dt"><button type="button" data-d="0">Today</button><button type="button" data-d="1">Tomorrow</button></p>'+(!ok?'No weather yet':old?'Weather '+(age<120?age+' min':Math.floor(age/60)+' h')+' old':fuller(w))+(part?'<small>Backup: gusts and fog not checked</small>':'')+'</div>';
+ +'<div>'+(!ok?'No weather yet':old?'Weather '+(age<120?age+' min':Math.floor(age/60)+' h')+' old':fuller(w))+(part?'<small>Backup: gusts and fog not checked</small>':'')+'<p class="dt"><button type="button" data-d="0">Now - 0000</button><button type="button" data-d="1">Tomorrow</button></p></div>';
  sm.querySelectorAll('[data-d]').forEach(e=>e.classList.toggle('on',+e.dataset.d===(S.day||0)))}
 sm.onclick=e=>{if(e.target.closest('[data-d]'))return pick_day(e);const b=e.target.closest('[data-q]');if(b)$('w'+b.dataset.q).onclick()};
 mb.onclick=()=>{S.simple=!S.simple;persist();gx.hidden=true;day();smDraw();draw()};
@@ -773,4 +775,120 @@ if(!cur)useGps();
 else{say('Opening '+(cur.nick||cur.name||'your place')+'…');
  if(cur.here||(cur.gps&&!cur.id))gpsPos().then(c=>{const la=+c.latitude.toFixed(4),lo=+c.longitude.toFixed(4);if(hav(cur.lat,cur.lon,la,lo)>.3){cur.lat=la;cur.lon=lo;persist()}loadTowns(false)}).catch(e=>{loadTowns(false).then(()=>say(gerr(e)+' Using last position.','w'))});
  else loadTowns(false)}
+const TR=`now - 0000|maint. - 0000|jetzt - 0000|ahora - 0000
+today|aujourd’hui|heute|hoy
+tomorrow|demain|Morgen|mañana
+no warnings today|aucune alerte aujourd’hui|keine Warnungen heute|sin avisos hoy
+no warnings tomorrow|aucune alerte demain|keine Warnungen morgen|sin avisos mañana
+no warnings|aucune alerte|keine Warnungen|sin avisos
+no forecast warnings|aucune alerte prévue|keine Vorhersagewarnungen|sin avisos previstos
+no current forecast|pas de prévision à jour|keine aktuelle Vorhersage|sin previsión actual
+partly checked|vérif. partielle|teils geprüft|revisión parcial
+unknown|inconnu|unbekannt|desconocido
+no weather yet|pas encore de météo|noch keine Wetterdaten|sin datos aún
+backup: gusts and fog not checked|secours : rafales et brouillard non vérifiés|Ersatz: Böen und Nebel nicht geprüft|respaldo: rachas y niebla sin revisar
+up to|jusqu’à|bis|hasta
+miles|miles|Meilen|millas
+than centre|qu’au centre|als im Zentrum|que en el centro
+warmer|plus doux|wärmer|más cálido
+colder|plus froid|kälter|más frío
+windier|plus venteux|windiger|más viento
+less windy|moins venteux|weniger windig|menos viento
+wetter|plus humide|nasser|más lluvia
+drier|plus sec|trockener|más seco
+very cold|très froid|sehr kalt|muy frío
+cold|froid|kalt|frío
+cool|frais|kühl|fresco
+mild|doux|mild|templado
+warm|chaud|warm|cálido
+hot|très chaud|heiß|caluroso
+feels colder|ressenti plus froid|gefühlt kälter|sensación más fría
+feels warmer|ressenti plus chaud|gefühlt wärmer|sensación más cálida
+calm|calme|windstill|calma
+light wind|vent faible|schwacher Wind|viento flojo
+breezy|brise|mäßiger Wind|brisa
+very windy|vent très fort|stürmisch|viento muy fuerte
+windy|venteux|windig|ventoso
+strong gusts|fortes rafales|starke Böen|rachas fuertes
+from the north-east|du nord-est|aus Nordost|del noreste
+from the south-east|du sud-est|aus Südost|del sureste
+from the south-west|du sud-ouest|aus Südwest|del suroeste
+from the north-west|du nord-ouest|aus Nordwest|del noroeste
+from the north|du nord|aus Nord|del norte
+from the east|de l’est|aus Ost|del este
+from the south|du sud|aus Süd|del sur
+from the west|de l’ouest|aus West|del oeste
+from now|à partir de maintenant|ab jetzt|desde ahora
+from|dès|ab|desde
+now|maintenant|jetzt|ahora
+no rain forecast|pas de pluie prévue|kein Regen vorhergesagt|sin lluvia prevista
+dry later|sec plus tard|später trocken|seco más tarde
+rain later|pluie plus tard|später Regen|lluvia más tarde
+dry|sec|trocken|seco
+mostly sunny|plutôt ensoleillé|meist sonnig|mayormente soleado
+mostly clear|plutôt dégagé|meist klar|mayormente despejado
+sunny|ensoleillé|sonnig|soleado
+clear|dégagé|klar|despejado
+part cloud|partiellement nuageux|teils bewölkt|parcialmente nublado
+cloudy|nuageux|bewölkt|nublado
+drizzle|bruine|Nieselregen|llovizna
+light rain|pluie faible|leichter Regen|lluvia débil
+heavy rain|forte pluie|starker Regen|lluvia fuerte
+snow showers|averses de neige|Schneeschauer|chubascos de nieve
+showers|averses|Schauer|chubascos
+sleet|neige fondue|Schneeregen|aguanieve
+snow|neige|Schnee|nieve
+thunder|orage|Gewitter|tormenta
+rain|pluie|Regen|lluvia
+gusts|rafales|Böen|rachas
+gust|rafale|Böe|racha
+ice|verglas|Glätte|hielo
+fog|brouillard|Nebel|niebla
+wind|vent|Wind|viento
+all round|partout|überall|en todas direcciones
+weather|météo|Wetter|tiempo
+old|(ancien)|alt|(antiguo)
+high(?= \\d)|max.|max.|máx.
+at(?= \\d)|à|bei|a
+main|retour|zurück|volver
+screen|​|​|​
+no sunrise data|lever du soleil inconnu|keine Sonnenaufgangsdaten|sin datos de amanecer
+mon(?= \\d)|lun.|Mo|lun
+tue(?= \\d)|mar.|Di|mar
+wed(?= \\d)|mer.|Mi|mié
+thu(?= \\d)|jeu.|Do|jue
+fri(?= \\d)|ven.|Fr|vie
+sat(?= \\d)|sam.|Sa|sáb
+sun(?= \\d)|dim.|So|dom
+set location|choisir un lieu|Ort wählen|elegir lugar
+tap corner|touchez un coin|Ecke antippen|toca una esquina
+full information|informations complètes|alle Infos|información completa
+simple mode|mode simple|einfacher Modus|modo simple
+current location|position actuelle|aktueller Standort|ubicación actual
+location|lieu|Ort|lugar
+settings|réglages|Optionen|ajustes
+main screen|écran principal|Hauptansicht|pantalla principal
+temperature|température|Temperatur|temperatura
+feels|ressenti|gefühlt|sensación
+humidity|humidité|Luftfeuchte|humedad
+visibility|visibilité|Sicht|visibilidad
+peak|pic|Spitze|pico
+total|total|gesamt|total
+no data|pas de données|keine Daten|sin datos
+tap 📍 location to start|touchez 📍 Lieu pour commencer|📍 Ort antippen zum Starten|toca 📍 Lugar para empezar
+worst of sampled points to|pire des points testés jusqu’à|schlechtester Messpunkt bis|peor de los puntos hasta
+this point only|ce point seulement|nur dieser Punkt|solo este punto
+at your position|à votre position|an Ihrem Standort|en su posición`;
+(()=>{const li={fr:1,de:2,es:3}[S.lang];const sel=$n('div',{id:'lg2',innerHTML:'<b>Language</b><select aria-label="Language"><option value="">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select>'});
+ sel.querySelector('select').value=S.lang||'';sel.onchange=e=>{S.lang=e.target.value;persist();location.reload()};
+ [...document.querySelectorAll('h3')].find(h=>h.textContent.includes('Settings')).after(sel);
+ if(!li)return;document.documentElement.lang=S.lang;
+ const rows=TR.split('\n').map(l=>l.split('|')).sort((a,b)=>b[0].length-a[0].length),re=new RegExp('(?<!\\p{L})(?:'+rows.map(x=>'('+x[0]+')').join('|')+')(?!\\p{L})','giu');
+ const dir={fr:{NW:'NO',SW:'SO',W:'O'},es:{NW:'NO',SW:'SO',W:'O'},de:{NE:'NO',SE:'SO',E:'O'}}[S.lang],done=new WeakMap();
+ const tx=n=>{const p=n.parentElement;if(!p||!(p.closest('#sm,#wc,.wx,#dr,#mb,#vr,.tools,#gx')||p.closest('header')&&/^(Current|Set) location$/.test(n.nodeValue))||done.get(n)===n.nodeValue)return;
+  const tr=t=>t.replace(re,(m,...g)=>{const o=rows[g.findIndex((x,i)=>i<rows.length&&x!==undefined)][li];return m[0]!==m[0].toLowerCase()?o[0].toUpperCase()+o.slice(1):o}).replace(/\b(NE|SE|SW|NW|E|W)\b/g,d=>dir[d]||d);
+  const nm=cur&&cur.name,v=nm?n.nodeValue.split(nm).map(tr).join(nm):tr(n.nodeValue);
+  done.set(n,v);if(v!==n.nodeValue)n.nodeValue=v};
+ const walk=e=>{if(e.nodeType===3)return tx(e);const w=document.createTreeWalker(e,4);let n;while(n=w.nextNode())tx(n)};
+ new MutationObserver(ms=>ms.forEach(m=>m.type==='characterData'?tx(m.target):m.addedNodes.forEach(walk))).observe(document.body,{subtree:true,childList:true,characterData:true});walk(document.body)})();
 </script></body></html>
