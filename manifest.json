@@ -1,6 +1,6 @@
 {
-  "name": "MyRadar",
-  "short_name": "MyRadar",
+  "name": "WhereGo",
+  "short_name": "WhereGo",
   "start_url": "./",
   "scope": "./",
   "display": "browser",
