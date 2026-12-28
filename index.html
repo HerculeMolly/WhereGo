@@ -190,6 +190,8 @@ select{width:100%;font-size:16px;padding:8px;background:var(--bg);color:var(--fg
 #sm .dt{margin:8px 0 0!important}#sm .dt button{white-space:nowrap}#lg2{margin-bottom:12px}
 #sm .dt{align-items:center}#sm .dt button{padding:10px 5px!important;font-size:13px!important;min-height:42px}#sm .dt em{font-size:12px;font-style:normal}
 #gx button[data-x] .bk{display:inline-block!important;width:20px!important;height:13px!important;margin-right:4px;vertical-align:-1px;fill:none!important;stroke:#ffb300!important;stroke-width:2!important}
+#sm>button span.nw{display:block;font-size:13px!important;font-weight:400!important;color:#999!important;margin:3px 0}
+#sm>button span.nw::before,#sm>button span.nw::after{content:"";display:block;width:36px;margin:4px auto;border-top:1px solid #666}
 </style></head><body>
 <header>
  <div><h1>Where<span>Go</span></h1><div class="ts"><span id="ts">—</span><button id="rf" title="Refresh">⟳</button></div></div>
@@ -208,7 +210,7 @@ select{width:100%;font-size:16px;padding:8px;background:var(--bg);color:var(--fg
 <div class="vr" id="vr"></div>
 <footer>
  <a class="cof" href="https://buymeacoffee.com/herculemolly" target="_blank">☕ Buy me a coffee</a>
- <span class="ver">u43</span>
+ <span class="ver">u44</span>
  <div class="br"><span><a href="https://herculemolly.co.uk" target="_blank">Hercule Molly</a><br>Quality woodcraft</span><a class="lg" href="https://herculemolly.co.uk" target="_blank"><img src="logo_wood.png" alt="" onerror="this.style.visibility='hidden'"></a></div>
 </footer>
 <div id="ov"></div>
@@ -490,7 +492,7 @@ let pickD=false;
 function smDraw(){const on=!!S.simple;document.body.classList.toggle('sim',on);mb.textContent=on?'Full information':'Simple mode';if(!on)return;if(!cur){sm.innerHTML='<div>Tap 📍 Location to start</div>';return}
  const w=cur.wx,ok=!!(w&&w.n&&w.n[0]),age=ok?Math.floor((Date.now()-w.ts)/60000):0,old=age>=15,part=ok&&w.src!=='Open-Meteo',i=B.indexOf(S.view),far=S.spd==='mph'?S.view+' miles':[16,40,80,160][i]+' km';
  sm.innerHTML=[[3,'↖ NW'],[0,'NE ↗'],[2,'↙ SW'],[1,'SE ↘']].map(([q,n])=>{const f=ok&&!old?found(q):[],a=f[0];
-  return'<button data-q="'+q+'" class="'+(a?'wn':'')+'"><div class="hd'+(q<2?' e':'')+'"><b>'+n+'</b><small>up to '+far+'</small></div><span>'+(a?'⚠ '+a.n+' '+(a.t<=Date.now()?'now':hh(a.t))+(f.length>1?' +'+(f.length-1):''):!ok||old?'Unknown':part||missing(q)?'Partly checked':'No warnings')+'</span>'+(ok&&!old&&w.h?corner(w.n[1+i*4+q],w.n[0]):'')+'</button>'}).join('')
+  return'<button data-q="'+q+'" class="'+(a?'wn':'')+'"><div class="hd'+(q<2?' e':'')+'"><b>'+n+'</b><small>up to '+far+'</small></div><span'+(!a&&ok&&!old&&!part&&!missing(q)?' class="nw"':'')+'>'+(a?'⚠ '+a.n+' '+(a.t<=Date.now()?'now':hh(a.t))+(f.length>1?' +'+(f.length-1):''):!ok||old?'Unknown':part||missing(q)?'Partly checked':'No warnings')+'</span>'+(ok&&!old&&w.h?corner(w.n[1+i*4+q],w.n[0]):'')+'</button>'}).join('')
  +'<div>'+(!ok?'No weather yet':old?'Weather '+(age<120?age+' min':Math.floor(age/60)+' h')+' old':fuller(w))+(part?'<small>Backup: gusts and fog not checked</small>':'')+'<p class="dt">'+(pickD?B.map((v,n)=>'<button type="button" data-r="'+v+'" class="'+(v==S.view?'on':'')+'">'+(S.spd==='mph'?v:[16,40,80,160][n])+'</button>').join('')+'<em>'+(S.spd==='mph'?'miles':'km')+'</em>':'<button type="button" data-d="0">Now - 0000</button><button type="button" data-d="1">Tomorrow</button><button type="button" data-r="">'+far+' ▾</button>')+'</p></div>';
  sm.querySelectorAll('[data-d]').forEach(e=>e.classList.toggle('on',+e.dataset.d===(S.day||0)))}
 sm.onclick=e=>{const d=e.target.closest('[data-r]');if(d){pickD=!d.dataset.r;if(!pickD){$('vr').querySelector('[data-v="'+d.dataset.r+'"]').click();drawWx()}smDraw();return}if(e.target.closest('[data-d]'))return pick_day(e);const b=e.target.closest('[data-q]');if(b)$('w'+b.dataset.q).onclick()};
