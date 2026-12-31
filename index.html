@@ -197,6 +197,7 @@ button.dl{color:#888}button.dl svg{width:17px!important;height:17px!important;fi
 button.dl svg{color:#888;display:block!important;margin:0 auto 1px}#sm .dt button.dl.act{background:#fff6d6;border-color:#ffb300}button.dl.act svg{color:#f5a800}#dr button.dl{flex:0 0 auto;font-size:11px;line-height:1.1;padding:3px 6px!important}
 #wc{pointer-events:auto!important;cursor:pointer}.ctap{position:relative;pointer-events:auto;cursor:pointer;padding:0 16px}#sm .ctap .ci{position:absolute;top:-2px;right:-4px}#wc::after{position:absolute;top:-4px;right:-16px}
 .ci,#wc::after{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b57d00' stroke-width='1.8'%3E%3Cpath d='M2 2v12h12M4 11l3-4 3 2 4-5'/%3E%3C/svg%3E") no-repeat}#sum .pt{font-size:13px;color:#ffb300}
+#sm .dt{align-items:stretch!important}#sm .dt button{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}#sm .dt em{align-self:center}
 </style></head><body>
 <header>
  <div><h1>Where<span>Go</span></h1><div class="ts"><span id="ts">—</span><button id="rf" title="Refresh">⟳</button></div></div>
@@ -215,7 +216,7 @@ button.dl svg{color:#888;display:block!important;margin:0 auto 1px}#sm .dt butto
 <div class="vr" id="vr"></div>
 <footer>
  <a class="cof" href="https://buymeacoffee.com/herculemolly" target="_blank">☕ Buy me a coffee</a>
- <span class="ver">u47</span>
+ <span class="ver">u48</span>
  <div class="br"><span><a href="https://herculemolly.co.uk" target="_blank">Hercule Molly</a><br>Quality woodcraft</span><a class="lg" href="https://herculemolly.co.uk" target="_blank"><img src="logo_wood.png" alt="" onerror="this.style.visibility='hidden'"></a></div>
 </footer>
 <div id="ov"></div>
@@ -481,6 +482,7 @@ const day=()=>{dr.querySelectorAll('button').forEach(b=>b.classList.toggle('on',
 const pick_day=e=>{const b=e.target.closest('[data-d]');if(!b)return;S.day=+b.dataset.d;persist();day();drawWx();if(!gx.hidden)gDraw()};
 dr.onclick=pick_day;
 [0,1,2,3].forEach(q=>$('w'+q).onclick=()=>{gq=q;gx.hidden=false;gLoad()});
+document.querySelectorAll('.tools,header').forEach(e=>e.addEventListener('click',ev=>{if(!gx.hidden&&ev.target.closest('button')){gx.hidden=true;persist();day();drawWx()}},true));
 const openC=()=>{if(!cur)return;gq=-1;gx.hidden=false;gLoad()};$('wc').onclick=e=>{e.stopPropagation();openC()};
 gx.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q){gq=+b.dataset.q;gLoad()}else if(b.dataset.x){gx.hidden=true;persist();day();drawWx()}else pick_day(e)};
 /* simple mode */
